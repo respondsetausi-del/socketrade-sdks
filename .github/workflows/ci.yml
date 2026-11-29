@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install from the package
+        run: python -m pip install ./python
+      - name: Import it
+        run: python -c "import socketrade; print(socketrade.__version__)"
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Pack, install, import
+        run: |
+          cd js
+          npm pack
+          mkdir -p ../verify
+          cd ../verify
+          npm init -y
+          npm install ../js/socketrade-*.tgz
+          node --input-type=module -e "import { Socketrade } from 'socketrade'; console.log(typeof Socketrade)"
+
+  mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax check and handshake without a key
+        run: |
+          node --check mcp/server.js
+          node -e "
+            const { spawn } = require('node:child_process');
+            const child = spawn(process.execPath, ['mcp/server.js'], { stdio: ['pipe','pipe','inherit'] });
+            child.stdin.write(JSON.stringify({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'ci',version:'0'}}})+'\n');
+            child.stdout.once('data', (d) => {
+              const msg = JSON.parse(d.toString());
+              if (!msg.result || msg.result.serverInfo.name !== 'socketrade') process.exit(1);
+              console.log('mcp handshake ok');
+              child.kill();
+            });
+          "
