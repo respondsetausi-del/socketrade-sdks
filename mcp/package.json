@@ -1,25 +1,35 @@
-{
-  "name": "socketrade-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for the Socketrade MT5 API: accounts, positions, history, orders and closes.",
-  "type": "module",
-  "bin": {
-    "socketrade-mcp": "./server.js"
-  },
-  "files": ["server.js", "README.md", "LICENSE"],
-  "engines": {
-    "node": ">=18"
-  },
-  "keywords": ["mcp", "mt5", "metatrader", "trading", "model-context-protocol"],
-  "author": "Socketrade <support@socketrade.com>",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/respondsetausi-del/socketrade-sdks.git",
-    "directory": "mcp"
-  },
-  "homepage": "https://www.socketrade.com/developers/quickstart",
-  "bugs": {
-    "url": "https://github.com/respondsetausi-del/socketrade-sdks/issues"
-  }
+﻿{
+    "name":  "socketrade-mcp",
+    "version":  "0.1.0",
+    "description":  "MCP server for the Socketrade MT5 API: accounts, positions, history, orders and closes.",
+    "type":  "module",
+    "bin":  {
+                "socketrade-mcp":  "server.js"
+            },
+    "files":  [
+                  "server.js",
+                  "README.md",
+                  "LICENSE"
+              ],
+    "engines":  {
+                    "node":  "\u003e=18"
+                },
+    "keywords":  [
+                     "mcp",
+                     "mt5",
+                     "metatrader",
+                     "trading",
+                     "model-context-protocol"
+                 ],
+    "author":  "Socketrade \u003csupport@socketrade.com\u003e",
+    "license":  "MIT",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/respondsetausi-del/socketrade-sdks.git",
+                       "directory":  "mcp"
+                   },
+    "homepage":  "https://www.socketrade.com/developers/quickstart",
+    "bugs":  {
+                 "url":  "https://github.com/respondsetausi-del/socketrade-sdks/issues"
+             }
 }
