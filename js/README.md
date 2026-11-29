@@ -2,12 +2,12 @@
 
 Minimal client for the Socketrade MT5 API. Node 18+ or a modern browser.
 
-> 0.1.0 is being published to npm on 29 November 2026. Until it lands, clone this
-> repository and import from `js/socketrade.js`, or install the tarball from the
-> release page.
+```bash
+npm install socketrade
+```
 
 ```js
-import { Socketrade } from "socketrade"; // after the npm release
+import { Socketrade } from "socketrade";
 
 
 const sr = new Socketrade(process.env.SOCKETRADE_KEY);
