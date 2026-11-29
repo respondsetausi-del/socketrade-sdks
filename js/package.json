@@ -1,0 +1,26 @@
+{
+  "name": "socketrade",
+  "version": "0.1.0",
+  "description": "Minimal JavaScript client for the Socketrade MT5 API.",
+  "type": "module",
+  "main": "./socketrade.js",
+  "exports": {
+    ".": "./socketrade.js"
+  },
+  "files": ["socketrade.js", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mt5", "metatrader", "trading", "api", "forex"],
+  "author": "Socketrade <support@socketrade.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/respondsetausi-del/socketrade-sdks.git",
+    "directory": "js"
+  },
+  "homepage": "https://www.socketrade.com/developers/quickstart",
+  "bugs": {
+    "url": "https://github.com/respondsetausi-del/socketrade-sdks/issues"
+  }
+}

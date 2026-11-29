@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Socketrade",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Core Socketrade MT5 API calls. Set baseUrl, apiKey and accountId in the collection variables. One seat covers one MT5 account; wait for status=ready before trading."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://api.socketrade.com" },
+    { "key": "apiKey", "value": "", "type": "secret" },
+    { "key": "accountId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Usage",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "url": { "raw": "{{baseUrl}}/v2/usage", "host": ["{{baseUrl}}"], "path": ["v2", "usage"] }
+      }
+    },
+    {
+      "name": "Add account",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountNumber\": \"41299492\",\n  \"accountPassword\": \"your-demo-password\",\n  \"accountServerHost\": \"Deriv-Demo\",\n  \"name\": \"Demo\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/v2/accounts", "host": ["{{baseUrl}}"], "path": ["v2", "accounts"] }
+      }
+    },
+    {
+      "name": "Connect",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "url": { "raw": "{{baseUrl}}/v2/accounts/{{accountId}}/connect", "host": ["{{baseUrl}}"], "path": ["v2", "accounts", "{{accountId}}", "connect"] }
+      }
+    },
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "url": { "raw": "{{baseUrl}}/v2/{{accountId}}/status", "host": ["{{baseUrl}}"], "path": ["v2", "{{accountId}}", "status"] }
+      }
+    },
+    {
+      "name": "Positions",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "url": { "raw": "{{baseUrl}}/v2/{{accountId}}/positions", "host": ["{{baseUrl}}"], "path": ["v2", "{{accountId}}", "positions"] }
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/v2/{{accountId}}/history?from=2026-11-01&to=2026-11-30",
+          "host": ["{{baseUrl}}"],
+          "path": ["v2", "{{accountId}}", "history"],
+          "query": [
+            { "key": "from", "value": "2026-11-01" },
+            { "key": "to", "value": "2026-11-30" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "OrderSend",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"symbol\": \"EURUSD\",\n  \"volume\": 0.01,\n  \"type\": \"buy\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/v2/{{accountId}}/OrderSend", "host": ["{{baseUrl}}"], "path": ["v2", "{{accountId}}", "OrderSend"] }
+      }
+    },
+    {
+      "name": "PositionClose",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ticket\": 4789544305\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/v2/{{accountId}}/PositionClose", "host": ["{{baseUrl}}"], "path": ["v2", "{{accountId}}", "PositionClose"] }
+      }
+    }
+  ]
+}
