@@ -2,14 +2,9 @@
 
 Minimal client for the Socketrade MT5 API. Only `requests` is required.
 
-> 0.1.0 is being published to PyPI on 29 November 2026. Until it lands, install from
-> source:
-
 ```bash
-pip install "git+https://github.com/respondsetausi-del/socketrade-sdks.git#subdirectory=python"
+pip install socketrade
 ```
-
-After the release: `pip install socketrade`.
 
 ```python
 import os

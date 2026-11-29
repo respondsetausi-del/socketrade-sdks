@@ -7,7 +7,7 @@ and history, place and close orders, and stream live bid/ask ticks. MT5 only.
 
 | Folder | Package | Install |
 | --- | --- | --- |
-| `python/` | `socketrade` (PyPI, publishing 29 Nov) | `pip install "git+https://github.com/respondsetausi-del/socketrade-sdks.git#subdirectory=python"` until then |
+| `python/` | [`socketrade` on PyPI](https://pypi.org/project/socketrade/) | `pip install socketrade` |
 | `js/` | `socketrade` (npm, publishing 29 Nov) | clone and import `js/socketrade.js` until then |
 | `postman/` | Postman collection | import the JSON |
 
